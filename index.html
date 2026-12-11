@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgriConnect | Farm to Home</title>
+<style>
+:root{--green:#245b3b;--green2:#36784e;--mint:#eaf3e9;--cream:#fbfaf6;--ink:#203128;--muted:#718078;--line:#e6ebe5;--orange:#e9a34a;--shadow:0 12px 35px rgba(31,65,43,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0}.app{min-height:100vh}.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5.5%;position:sticky;top:0;z-index:10}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:21px;letter-spacing:-.7px;color:var(--green)}.brand-mark{width:38px;height:38px;border-radius:13px;background:var(--green);color:white;display:grid;place-items:center;font-size:21px}.nav{display:flex;gap:27px;align-items:center}.nav button{background:none;color:#64736a;font-weight:650;padding:10px 2px}.nav button.active,.nav button:hover{color:var(--green)}.right-nav{display:flex;align-items:center;gap:12px}.btn{padding:11px 17px;border-radius:12px;font-weight:750;transition:.2s}.btn-primary{background:var(--green);color:white}.btn-primary:hover{background:#19472d;transform:translateY(-1px)}.btn-soft{background:var(--mint);color:var(--green)}.btn-outline{background:white;border:1px solid var(--line);color:var(--green)}.icon-btn{background:#f3f7f2;color:var(--green);width:42px;height:42px;border-radius:12px;font-size:18px;position:relative}.count{position:absolute;right:-5px;top:-5px;background:#e49a42;color:white;border-radius:20px;font-size:10px;padding:3px 6px}.hero{margin:30px auto 0;max-width:1280px;padding:62px 6%;border-radius:28px;background:linear-gradient(110deg,#183f2b 0%,#28613d 56%,#54865a 100%);color:white;position:relative;overflow:hidden;min-height:360px}.hero:after{content:"🌿";position:absolute;font-size:230px;right:7%;bottom:-58px;opacity:.13;transform:rotate(-18deg)}.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:850;color:#d3e8d4}.hero h1{font-size:clamp(35px,5vw,58px);line-height:1.05;max-width:620px;margin:18px 0}.hero p{color:#e2eee3;max-width:510px;line-height:1.7;font-size:16px}.hero-actions{display:flex;gap:12px;margin-top:25px}.hero .btn-primary{background:#fff;color:var(--green)}.hero .btn-soft{background:#ffffff20;color:white;border:1px solid #ffffff35}.section{max-width:1280px;margin:52px auto;padding:0 5.5%}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px;gap:15px}.section-head h2{margin:0;font-size:27px;letter-spacing:-.8px}.section-head p{margin:7px 0 0;color:var(--muted)}.text-link{background:none;color:var(--green);font-weight:800}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.stat,.panel,.product-card,.feature{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.stat{padding:20px}.stat-label{color:var(--muted);font-size:13px;font-weight:650}.stat-value{font-size:27px;font-weight:850;margin:9px 0 4px}.stat-note{font-size:12px;color:#43845a}.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.product-card{overflow:hidden;transition:.2s}.product-card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(31,65,43,.12)}.product-art{height:155px;background:linear-gradient(135deg,#edf5e9,#f7f4e9);display:grid;place-items:center;font-size:78px;position:relative}.product-tag{position:absolute;top:12px;left:12px;background:#fff;padding:6px 9px;border-radius:20px;font-size:10px;font-weight:800;color:var(--green)}.product-info{padding:16px}.product-meta{font-size:11px;color:var(--muted);margin-bottom:7px}.product-info h3{font-size:16px;margin:0 0 6px}.farmer{font-size:12px;color:var(--muted)}.product-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:16px}.price{font-weight:850;font-size:18px}.price small{font-size:11px;color:var(--muted);font-weight:500}.add{width:36px;height:36px;border-radius:11px;background:var(--green);color:white;font-size:20px}.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.feature{padding:20px}.feature-icon{width:42px;height:42px;background:var(--mint);border-radius:13px;display:grid;place-items:center;font-size:21px}.feature h3{font-size:15px;margin:15px 0 7px}.feature p{font-size:12px;color:var(--muted);line-height:1.6;margin:0}.page{max-width:1280px;margin:35px auto;padding:0 5.5% 60px}.page-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}.page-title h1{font-size:31px;margin:0 0 6px}.page-title p{color:var(--muted);margin:0}.toolbar{display:flex;gap:12px;margin:20px 0;flex-wrap:wrap}.field{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink);outline:none}.field:focus{border-color:#77a482}.search{min-width:250px;flex:1}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.chip{padding:9px 14px;border:1px solid var(--line);border-radius:25px;background:white;color:#64736a;font-size:12px;font-weight:750}.chip.selected{background:var(--green);color:white;border-color:var(--green)}.dashboard-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:18px;margin-top:20px}.panel{padding:22px}.panel h3{margin:0 0 17px;font-size:17px}.table{width:100%;border-collapse:collapse;font-size:13px}.table th{text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.7px;padding:11px 8px;border-bottom:1px solid var(--line)}.table td{padding:14px 8px;border-bottom:1px solid #f0f2ee}.status{padding:5px 9px;border-radius:20px;background:#eaf4e9;color:#36784e;font-size:11px;font-weight:800}.empty{padding:55px 20px;text-align:center;color:var(--muted)}.empty .emoji{font-size:45px}.cart-row{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}.cart-emoji{width:58px;height:58px;border-radius:13px;background:var(--mint);display:grid;place-items:center;font-size:30px}.cart-row h4{margin:0 0 5px}.cart-row p{margin:0;color:var(--muted);font-size:12px}.cart-row strong{margin-left:auto}.summary{margin-top:20px;padding:18px;background:#f5f8f3;border-radius:15px}.summary-line{display:flex;justify-content:space-between;margin:8px 0;color:#64736a}.summary-line.total{font-weight:850;color:var(--ink);font-size:19px;border-top:1px solid #dfe8dc;padding-top:13px;margin-top:13px}.modal-backdrop{position:fixed;inset:0;background:#13251dcc;display:none;align-items:center;justify-content:center;padding:20px;z-index:30}.modal-backdrop.show{display:flex}.modal{width:min(460px,100%);background:white;border-radius:23px;padding:28px;box-shadow:0 25px 80px #0003}.modal h2{margin:0 0 7px}.modal>p{color:var(--muted);font-size:13px;margin:0 0 22px}.form-row{margin:13px 0}.form-row label{display:block;font-size:12px;font-weight:800;margin-bottom:7px}.form-row input,.form-row select{width:100%}.modal-actions{display:flex;gap:10px;margin-top:20px}.modal-actions button{flex:1}.switch{text-align:center;font-size:13px;color:var(--muted);margin-top:17px}.switch button{background:none;color:var(--green);font-weight:800}.toast{position:fixed;bottom:24px;right:24px;background:#203d2a;color:white;padding:13px 18px;border-radius:12px;box-shadow:var(--shadow);z-index:50;display:none}.footer{background:#183f2b;color:#e4eee5;padding:34px 5.5%;margin-top:60px}.footer-inner{max-width:1280px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer p{color:#b9cdbd;font-size:12px}.mobile-menu{display:none}
+@media(max-width:900px){.products{grid-template-columns:repeat(2,1fr)}.feature-grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.nav{gap:12px}.hero{margin:15px 15px 0}.dashboard-grid{grid-template-columns:1fr}}
+@media(max-width:620px){.topbar{padding:0 16px;height:66px}.nav{display:none}.right-nav .btn-outline{display:none}.brand{font-size:18px}.hero{padding:40px 25px;min-height:350px}.hero:after{right:-30px;font-size:160px}.hero h1{font-size:39px}.section,.page{padding-left:17px;padding-right:17px}.section{margin:38px auto}.products{gap:11px}.product-art{height:120px;font-size:58px}.product-info{padding:12px}.product-info h3{font-size:14px}.price{font-size:16px}.feature-grid{gap:10px}.feature{padding:15px}.stats{gap:10px}.stat{padding:15px}.stat-value{font-size:22px}.page-title{align-items:flex-start;gap:12px;flex-direction:column}.toolbar{gap:8px}.search{min-width:100%}.section-head h2{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">✳</span> AgriConnect</div>
+  <nav class="nav" id="nav">
+    <button class="active" data-page="home">Home</button><button data-page="shop">Marketplace</button><button data-page="features">AI Insights</button>
+  </nav>
+  <div class="right-nav">
+    <button class="icon-btn" onclick="go('cart')" aria-label="Cart">🛒<span class="count" id="cartCount">0</span></button>
+    <button class="btn btn-outline" id="loginNav" onclick="openAuth('login')">Log in</button>
+    <button class="btn btn-primary" id="signupNav" onclick="openAuth('signup')">Get started</button>
+    <button class="btn btn-soft" id="userNav" style="display:none" onclick="go('dashboard')">My dashboard</button>
+  </div>
+</header>
+<main id="main"></main>
+<footer class="footer"><div class="footer-inner"><div><div class="brand" style="color:white"><span class="brand-mark" style="background:#ffffff20">✳</span> AgriConnect</div><p>Fresh from farms. Fair for farmers. Better for everyone.</p></div><div><strong>Farm to home, made simple.</strong><p>Academic frontend demonstration · 2026</p></div></div></footer>
+</div>
+<div class="modal-backdrop" id="authBackdrop" onclick="if(event.target===this)closeAuth()">
+ <div class="modal"><div style="display:flex;justify-content:space-between;align-items:center"><span class="brand"><span class="brand-mark">✳</span> AgriConnect</span><button onclick="closeAuth()" style="background:none;font-size:23px;color:#718078">×</button></div>
+ <h2 id="authTitle" style="margin-top:22px">Welcome back</h2><p id="authSub">Sign in to continue to your marketplace.</p>
+ <form id="authForm">
+  <div class="form-row" id="nameField" style="display:none"><label>Full name</label><input class="field" name="name" placeholder="Your name"></div>
+  <div class="form-row"><label>Email address</label><input class="field" type="email" name="email" placeholder="you@example.com" required></div>
+  <div class="form-row"><label>Password</label><input class="field" type="password" name="password" placeholder="At least 6 characters" required></div>
+  <div class="form-row"><label>Continue as</label><select class="field" name="role"><option value="consumer">Consumer</option><option value="farmer">Farmer</option></select></div>
+  <div class="form-row" id="locationField" style="display:none"><label>Location</label><input class="field" name="location" placeholder="Town, district"></div>
+  <button class="btn btn-primary" style="width:100%;margin-top:8px" id="authSubmit">Log in</button>
+ </form>
+ <div class="switch" id="authSwitch">New to AgriConnect? <button onclick="openAuth('signup')">Create an account</button></div>
+ <p style="font-size:11px;background:#f5f8f3;padding:10px;border-radius:10px;margin-top:17px">Demo consumer: consumer@demo.com / consumer123<br>Demo farmer: farmer@demo.com / farmer123</p>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const seedProducts=[
+{id:1,name:"Fresh Tomatoes",category:"Vegetables",price:38,unit:"kg",farmer:"Arjun Farmer",location:"Nadia",emoji:"🍅",tag:"Fresh today",rating:4.8},
+{id:2,name:"Organic Broccoli",category:"Vegetables",price:85,unit:"kg",farmer:"Maya Farms",location:"Hooghly",emoji:"🥦",tag:"Organic",rating:4.9},
+{id:3,name:"Alphonso Mango",category:"Fruits",price:145,unit:"kg",farmer:"Green Valley Farm",location:"Malda",emoji:"🥭",tag:"Seasonal",rating:4.7},
+{id:4,name:"Farm Fresh Spinach",category:"Leafy Greens",price:30,unit:"bunch",farmer:"Arjun Farmer",location:"Nadia",emoji:"🥬",tag:"Harvested today",rating:4.8},
+{id:5,name:"Natural Honey",category:"Pantry",price:260,unit:"500g",farmer:"Sundar Apiary",location:"Birbhum",emoji:"🍯",tag:"Pure",rating:4.9},
+{id:6,name:"Fresh Potatoes",category:"Vegetables",price:32,unit:"kg",farmer:"Maya Farms",location:"Hooghly",emoji:"🥔",tag:"Best value",rating:4.6},
+{id:7,name:"Farm Eggs",category:"Dairy & Eggs",price:9,unit:"piece",farmer:"Sunrise Farm",location:"Bardhaman",emoji:"🥚",tag:"Free range",rating:4.8},
+{id:8,name:"Green Chillies",category:"Vegetables",price:55,unit:"kg",farmer:"Arjun Farmer",location:"Nadia",emoji:"🌶️",tag:"Fresh",rating:4.7}
+];
+let products=JSON.parse(localStorage.getItem("agri_products")||"null")||seedProducts;
+let users=JSON.parse(localStorage.getItem("agri_users")||"null")||[
+{ name:"Arjun Farmer",email:"farmer@demo.com",password:"farmer123",role:"farmer",location:"Nadia, West Bengal"},
+{ name:"Priya Consumer",email:"consumer@demo.com",password:"consumer123",role:"consumer",location:"Kolkata, West Bengal"}
+];
+let current=JSON.parse(localStorage.getItem("agri_current")||"null");
+let cart=JSON.parse(localStorage.getItem("agri_cart")||"[]");
+let orders=JSON.parse(localStorage.getItem("agri_orders")||"null")||[
+{id:"AG-10021",consumer:"Priya Consumer",items:3,total:312,status:"Out for delivery",date:"25 Aug 2026"},
+{id:"AG-10018",consumer:"Riya Das",items:2,total:185,status:"Delivered",date:"24 Aug 2026"}
+];
+let activeCategory="All",searchText="";
+const save=()=>{localStorage.setItem("agri_products",JSON.stringify(products));localStorage.setItem("agri_users",JSON.stringify(users));localStorage.setItem("agri_current",JSON.stringify(current));localStorage.setItem("agri_cart",JSON.stringify(cart));localStorage.setItem("agri_orders",JSON.stringify(orders));};
+const money=n=>"₹"+Number(n).toLocaleString("en-IN");
+const productById=id=>products.find(p=>p.id===id);
+function toast(msg){let t=document.getElementById("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",2600)}
+function updateNav(){document.getElementById("loginNav").style.display=current?"none":"";document.getElementById("signupNav").style.display=current?"none":"";document.getElementById("userNav").style.display=current?"":"none";document.getElementById("userNav").textContent=current?"Hi, "+current.name.split(" ")[0]:"Dashboard";document.getElementById("cartCount").textContent=cart.length;document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));}
+let page="home";
+function go(p){page=p;render();window.scrollTo({top:0,behavior:"smooth"});}
+function productCard(p){return `<article class="product-card"><div class="product-art"><span class="product-tag">${p.tag}</span>${p.emoji}</div><div class="product-info"><div class="product-meta">${p.category} · ★ ${p.rating||"4.8"}</div><h3>${esc(p.name)}</h3><div class="farmer">By ${esc(p.farmer)} · ${esc(p.location)}</div><div class="product-bottom"><div class="price">${money(p.price)} <small>/ ${p.unit}</small></div><button class="add" onclick="addCart(${p.id})" title="Add to cart">+</button></div></div></article>`}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function home(){return `<section class="hero"><div class="eyebrow">A better way to buy local</div><h1>Good food starts<br>with good roots.</h1><p>Discover fresh, locally grown produce straight from the people who grow it. Fair prices for farmers, fresher choices for your home.</p><div class="hero-actions"><button class="btn btn-primary" onclick="go('shop')">Explore marketplace →</button><button class="btn btn-soft" onclick="openAuth('signup')">Join as a farmer</button></div></section>
+<section class="section"><div class="section-head"><div><h2>Fresh picks for you</h2><p>Good things, grown close to home.</p></div><button class="text-link" onclick="go('shop')">View all products →</button></div><div class="products">${products.slice(0,4).map(productCard).join("")}</div></section>
+<section class="section"><div class="section-head"><div><h2>Smarter agriculture, naturally</h2><p>Intelligent tools designed to support better decisions.</p></div></div>${features()}</section>
+<section class="section"><div class="panel" style="background:#f0f6ed;border:0;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap"><div><div class="eyebrow" style="color:var(--green)">Grow with us</div><h2 style="margin:8px 0">Are you a local farmer?</h2><p style="color:var(--muted);margin:0">Reach more customers and showcase your harvest.</p></div><button class="btn btn-primary" onclick="openAuth('signup','farmer')">Start selling →</button></div></section>`}
+function features(){return `<div class="feature-grid"><article class="feature"><div class="feature-icon">📈</div><h3>Crop price insights</h3><p>Preview market trends and indicative crop price movements.</p></article><article class="feature"><div class="feature-icon">🌾</div><h3>Demand forecasting</h3><p>Understand likely demand patterns to plan harvests.</p></article><article class="feature"><div class="feature-icon">✨</div><h3>Smart recommendations</h3><p>Discover products based on shopping interests.</p></article><article class="feature"><div class="feature-icon">💬</div><h3>Sentiment insights</h3><p>Explore positive, neutral and negative customer feedback.</p></article></div>`}
+function shop(){let filtered=products.filter(p=>(activeCategory==="All"||p.category===activeCategory)&&(!searchText||(`${p.name} ${p.farmer} ${p.location}`).toLowerCase().includes(searchText)));let cats=["All",...new Set(products.map(p=>p.category))];return `<section class="page"><div class="page-title"><div><h1>Farmers' marketplace</h1><p>Browse fresh produce directly from local farms.</p></div><span class="status">● ${products.length} products available</span></div><div class="toolbar"><input class="field search" placeholder="Search crops, farmers or location..." value="${esc(searchText)}" oninput="searchText=this.value;render()"><select class="field" onchange="sortProducts(this.value)"><option value="">Sort by: Featured</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option></select></div><div class="filters">${cats.map(c=>`<button class="chip ${activeCategory===c?"selected":""}" onclick="activeCategory='${esc(c)}';render()">${esc(c)}</button>`).join("")}</div><div class="products">${filtered.length?filtered.map(productCard).join(""):`<div class="empty" style="grid-column:1/-1"><div class="emoji">🔎</div><h3>No products found</h3><p>Try another search or category.</p></div>`}</div></section>`}
+function dashboard(){if(!current){return `<section class="page"><div class="panel empty"><div class="emoji">👋</div><h2>Welcome to AgriConnect</h2><p>Log in to view your personal dashboard.</p><button class="btn btn-primary" onclick="openAuth('login')">Log in</button></div></section>`}return current.role==="farmer"?farmerDash():consumerDash()}
+function farmerDash(){let mine=products.filter(p=>p.farmer===current.name);return `<section class="page"><div class="page-title"><div><h1>Good day, ${esc(current.name.split(" ")[0])} 👋</h1><p>Here's what's happening with your farm today.</p></div><button class="btn btn-primary" onclick="addProductForm()">＋ Add product</button></div><div class="stats"><div class="stat"><div class="stat-label">Your listed products</div><div class="stat-value">${mine.length}</div><div class="stat-note">Manage your listings</div></div><div class="stat"><div class="stat-label">Orders on platform</div><div class="stat-value">${orders.length}</div><div class="stat-note">Demo order activity</div></div><div class="stat"><div class="stat-label">Average rating</div><div class="stat-value">4.8 ★</div><div class="stat-note">Customer feedback preview</div></div><div class="stat"><div class="stat-label">Farm reach</div><div class="stat-value">+18%</div><div class="stat-note">Illustrative demo metric</div></div></div><div class="dashboard-grid"><div class="panel"><div class="section-head"><div><h3>Your products</h3><p style="font-size:12px">Listings visible in the marketplace</p></div><button class="text-link" onclick="addProductForm()">Add new +</button></div>${mine.length?`<table class="table"><thead><tr><th>Product</th><th>Price</th><th>Action</th></tr></thead><tbody>${mine.map(p=>`<tr><td>${p.emoji} ${esc(p.name)}</td><td>${money(p.price)}/${p.unit}</td><td><button class="text-link" onclick="removeProduct(${p.id})">Remove</button></td></tr>`).join("")}</tbody></table>`:`<div class="empty">No products listed yet. Add your first harvest.</div>`}</div><div class="panel"><h3>AI farm insights <span class="status">Demo preview</span></h3><div class="cart-row"><div class="cart-emoji">📈</div><div><h4>Price outlook</h4><p>Indicative market trend: stable</p></div></div><div class="cart-row"><div class="cart-emoji">🌾</div><div><h4>Demand forecast</h4><p>Seasonal demand: moderate</p></div></div><div class="cart-row"><div class="cart-emoji">💡</div><div><h4>Suggestion</h4><p>Keep product availability updated.</p></div></div></div></div><div class="panel" style="margin-top:18px"><h3>Recent platform orders</h3>${orderTable()}</div></section>`}
+function consumerDash(){let mine=orders.filter(o=>o.consumer===current.name);return `<section class="page"><div class="page-title"><div><h1>Welcome back, ${esc(current.name.split(" ")[0])} 👋</h1><p>Fresh finds and your latest order updates.</p></div><button class="btn btn-primary" onclick="go('shop')">Shop fresh produce</button></div><div class="stats"><div class="stat"><div class="stat-label">Your orders</div><div class="stat-value">${mine.length}</div><div class="stat-note">Order history</div></div><div class="stat"><div class="stat-label">Cart items</div><div class="stat-value">${cart.length}</div><div class="stat-note">Ready when you are</div></div><div class="stat"><div class="stat-label">Local farmers</div><div class="stat-value">8+</div><div class="stat-note">Across West Bengal</div></div><div class="stat"><div class="stat-label">Your impact</div><div class="stat-value">Local</div><div class="stat-note">Supporting farm businesses</div></div></div><div class="dashboard-grid"><div class="panel"><h3>Your recent orders</h3>${mine.length?orderTable(mine):`<div class="empty"><div class="emoji">🧺</div><p>Your orders will appear here.</p><button class="btn btn-soft" onclick="go('shop')">Explore products</button></div>`}</div><div class="panel"><h3>Picked for you</h3><p style="color:var(--muted);font-size:12px">A few popular local favourites.</p>${products.slice(0,3).map(p=>`<div class="cart-row"><div class="cart-emoji">${p.emoji}</div><div><h4>${esc(p.name)}</h4><p>${money(p.price)} / ${p.unit}</p></div><button class="add" onclick="addCart(${p.id})">+</button></div>`).join("")}</div></div></section>`}
+function orderTable(rows=orders){return `<table class="table"><thead><tr><th>Order ID</th><th>Date</th><th>Total</th><th>Status</th></tr></thead><tbody>${rows.map(o=>`<tr><td><strong>${o.id}</strong></td><td>${o.date}</td><td>${money(o.total)}</td><td><span class="status">${o.status}</span></td></tr>`).join("")}</tbody></table>`}
+function cartPage(){let items=cart.map(id=>productById(id)).filter(Boolean);let total=items.reduce((s,p)=>s+p.price,0);return `<section class="page"><div class="page-title"><div><h1>Your basket</h1><p>Fresh choices, ready for checkout.</p></div><button class="btn btn-outline" onclick="go('shop')">← Continue shopping</button></div><div class="dashboard-grid"><div class="panel">${items.length?items.map((p,i)=>`<div class="cart-row"><div class="cart-emoji">${p.emoji}</div><div><h4>${esc(p.name)}</h4><p>${esc(p.farmer)} · ${money(p.price)} / ${p.unit}</p></div><strong>${money(p.price)}</strong><button onclick="removeCart(${i})" style="background:none;color:#a66">×</button></div>`).join(""):`<div class="empty"><div class="emoji">🧺</div><h3>Your basket is empty</h3><p>Browse the marketplace to find fresh produce.</p><button class="btn btn-primary" onclick="go('shop')">Explore marketplace</button></div>`}</div><div class="panel"><h3>Order summary</h3><div class="summary"><div class="summary-line"><span>Items (${items.length})</span><span>${money(total)}</span></div><div class="summary-line"><span>Delivery</span><span>Calculated later</span></div><div class="summary-line total"><span>Subtotal</span><span>${money(total)}</span></div></div><p style="font-size:11px;color:var(--muted);line-height:1.6">This academic demo does not process real payments or arrange delivery.</p><button class="btn btn-primary" style="width:100%;margin-top:10px" onclick="checkout()" ${items.length?"":"disabled"}>Place demo order →</button></div></div></section>`}
+function render(){updateNav();let html=page==="home"?home():page==="shop"?shop():page==="dashboard"?dashboard():page==="cart"?cartPage():page==="features"?`<section class="page"><div class="page-title"><div><h1>AI insights</h1><p>Preview of intelligent features planned for AgriConnect.</p></div><span class="status">Prototype</span></div>${features()}<div class="panel" style="margin-top:20px"><h3>About these insights</h3><p style="color:var(--muted);line-height:1.7">These cards demonstrate the proposed AIML modules for the academic project. They are illustrative interface previews and do not run a trained machine-learning model or use live market data.</p></div></section>`:home();document.getElementById("main").innerHTML=html;}
+function addCart(id){if(current&&current.role==="farmer"){toast("Farmer accounts cannot add items to the basket.");return}cart.push(id);save();updateNav();toast("Added to your basket.");}
+function removeCart(i){cart.splice(i,1);save();render()}
+function checkout(){if(!current){openAuth("login");toast("Please log in to place an order.");return}if(current.role!=="consumer"){toast("Only consumer accounts can place orders.");return}if(!cart.length)return;let items=cart.map(productById).filter(Boolean);let total=items.reduce((s,p)=>s+p.price,0);let id="AG-"+(10022+orders.length);orders.unshift({id,consumer:current.name,items:items.length,total,status:"Order confirmed",date:new Date().toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"})});cart=[];save();go("dashboard");toast("Demo order "+id+" placed successfully!")}
+function openAuth(mode,role){let signup=mode==="signup";document.getElementById("authTitle").textContent=signup?"Create your account":"Welcome back";document.getElementById("authSub").textContent=signup?"Join the AgriConnect community.":"Sign in to continue to your marketplace.";document.getElementById("nameField").style.display=signup?"block":"none";document.getElementById("locationField").style.display=signup?"block":"none";document.getElementById("authSubmit").textContent=signup?"Create account":"Log in";document.getElementById("authSwitch").innerHTML=signup?'Already have an account? <button type="button" onclick="openAuth(&quot;login&quot;)">Log in</button>':'New to AgriConnect? <button type="button" onclick="openAuth(&quot;signup&quot;)">Create an account</button>';document.querySelector('#authForm [name="role"]').value=role||"consumer";document.getElementById("authBackdrop").classList.add("show");document.getElementById("authForm").dataset.mode=mode}
+function closeAuth(){document.getElementById("authBackdrop").classList.remove("show")}
+document.getElementById("authForm").addEventListener("submit",e=>{e.preventDefault();let f=new FormData(e.target),mode=e.target.dataset.mode,email=String(f.get("email")).trim().toLowerCase(),password=String(f.get("password")),role=f.get("role");if(mode==="signup"){let name=String(f.get("name")).trim();if(!name||password.length<6){toast("Enter your name and a password of at least 6 characters.");return}if(users.some(u=>u.email===email)){toast("An account with this email already exists.");return}current={name,email,password,role,location:String(f.get("location")||"West Bengal")};users.push(current)}else{let found=users.find(u=>u.email===email&&u.password===password&&u.role===role);if(!found){toast("Invalid email, password or account type.");return}current={...found}}save();closeAuth();go("dashboard");toast("Welcome to AgriConnect, "+current.name.split(" ")[0]+"!");});
+function addProductForm(){if(!current||current.role!=="farmer"){toast("Log in with a farmer account to list products.");return}let name=prompt("Product name:");if(!name)return;let price=Number(prompt("Price in ₹:","40"));if(!Number.isFinite(price)||price<=0){toast("Please enter a valid price.");return}let category=prompt("Category (Vegetables, Fruits, Leafy Greens, Pantry):","Vegetables")||"Vegetables";let unit=prompt("Unit (kg, bunch, piece):","kg")||"kg";let emoji=prompt("Product emoji:","🥕")||"🌱";products.unshift({id:Math.max(0,...products.map(p=>p.id))+1,name,category,price,unit,farmer:current.name,location:current.location,emoji,tag:"Farmer listed",rating:5});save();render();toast("Your product is now listed.");}
+function removeProduct(id){if(!confirm("Remove this product from your listings?"))return;products=products.filter(p=>p.id!==id);save();render();toast("Product removed.");}
+function sortProducts(v){if(v==="low")products.sort((a,b)=>a.price-b.price);if(v==="high")products.sort((a,b)=>b.price-a.price);render()}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+updateNav();render();
+</script>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+/* AgriConnect backend integration layer.
+   The original HTML, styles, images, page structure and existing UI are preserved above. */
+(() => {
+  const API = window.AGRI_API_URL || "";
+  // Authentication is handled by the Flask API; remove the old plaintext demo-user cache.
+  users = [];
+  localStorage.removeItem("agri_users");
+  if (!localStorage.getItem("agri_token")) {
+    current = null;
+    localStorage.removeItem("agri_current");
+  }
+  if (current && Object.prototype.hasOwnProperty.call(current, "password")) delete current.password;
+  const originalAuthForm = document.getElementById("authForm");
+  if (originalAuthForm) {
+    const replacement = originalAuthForm.cloneNode(true);
+    originalAuthForm.parentNode.replaceChild(replacement, originalAuthForm);
+    replacement.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const f = new FormData(replacement);
+      const mode = replacement.dataset.mode || "login";
+      const payload = {
+        name: String(f.get("name") || "").trim(),
+        email: String(f.get("email") || "").trim().toLowerCase(),
+        password: String(f.get("password") || ""),
+        role: String(f.get("role") || "consumer"),
+        location: String(f.get("location") || "West Bengal").trim()
+      };
+      try {
+        const r = await fetch(`${API}/api/auth/${mode}`, {
+          method:"POST", headers:{"Content-Type":"application/json"},
+          body:JSON.stringify(payload)
+        });
+        const data = await r.json();
+        if (!r.ok) throw new Error(data.error || "Could not sign in.");
+        localStorage.setItem("agri_token", data.token);
+        current = data.user;
+        // Keep the original dashboard contract; never keep the password in browser storage.
+        users = users.filter(u => u.email !== current.email);
+        save();
+        closeAuth(); go("dashboard"); toast("Welcome to AgriConnect, " + current.name.split(" ")[0] + "!");
+      } catch(err) { toast(err.message || "Backend connection failed."); }
+    });
+  }
+
+  // Preserve the existing product-entry prompt workflow while persisting new listings on the server.
+  window.addProductForm = async function() {
+    if (!current || current.role !== "farmer") { toast("Log in with a farmer account to list products."); return; }
+    const name=prompt("Product name:"); if(!name)return;
+    const price=Number(prompt("Price in ₹:","40"));
+    if(!Number.isFinite(price)||price<=0){toast("Please enter a valid price.");return;}
+    const category=prompt("Category (Vegetables, Fruits, Leafy Greens, Pantry):","Vegetables")||"Vegetables";
+    const unit=prompt("Unit (kg, bunch, piece):","kg")||"kg";
+    const emoji=prompt("Product emoji:","🥕")||"🌱";
+    try {
+      const r=await fetch(`${API}/api/products`,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+(localStorage.getItem("agri_token")||"")},body:JSON.stringify({name,price,category,unit,emoji})});
+      const d=await r.json(); if(!r.ok)throw new Error(d.error||"Could not save product.");
+      products.unshift(d.product); save(); render(); toast("Product saved to the marketplace.");
+    } catch(err) { toast(err.message || "Could not connect to backend."); }
+  };
+
+  // Replace demo checkout with a server-priced order and gateway-verified payment.
+  window.checkout = async function() {
+    if(!current){openAuth("login");toast("Please log in to place an order.");return;}
+    if(current.role!=="consumer"){toast("Only consumer accounts can place orders.");return;}
+    if(!cart.length)return;
+    const items=cart.map(id=>productById(id)).filter(Boolean);
+    try {
+      const orderRes=await fetch(`${API}/api/orders`,{
+        method:"POST",
+        headers:{"Content-Type":"application/json","Authorization":"Bearer "+(localStorage.getItem("agri_token")||"")},
+        body:JSON.stringify({items:items.map(p=>({product_id:p.id,quantity:1}))})
+      });
+      const orderData=await orderRes.json();
+      if(!orderRes.ok)throw new Error(orderData.error||"Could not create order.");
+      const payRes=await fetch(`${API}/api/payments/create-order`,{
+        method:"POST",
+        headers:{"Content-Type":"application/json","Authorization":"Bearer "+(localStorage.getItem("agri_token")||"")},
+        body:JSON.stringify({order_id:orderData.order.id})
+      });
+      const payData=await payRes.json();
+      if(!payRes.ok)throw new Error(payData.error||"Payment setup is incomplete.");
+      const options={
+        key:payData.key_id, amount:payData.amount, currency:"INR",
+        name:"AgriConnect", description:"Farmer-to-consumer marketplace order",
+        order_id:payData.razorpay_order_id,
+        prefill:{name:current.name,email:current.email},
+        notes:{agriconnect_order_id:String(orderData.order.id)},
+        theme:{color:"#245b3b"},
+        config:{display:{hide:[{method:"upi",flows:["collect"]}]}},
+        handler:async function(response){
+          try{
+            const vr=await fetch(`${API}/api/payments/verify`,{
+              method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+(localStorage.getItem("agri_token")||"")},
+              body:JSON.stringify({...response,order_id:orderData.order.id})
+            });
+            const vd=await vr.json(); if(!vr.ok)throw new Error(vd.error||"Payment verification failed.");
+            cart=[]; save();
+            orders.unshift({id:orderData.order.public_id,consumer:current.name,items:items.length,total:orderData.order.total,status:"Paid · confirmed",date:new Date().toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"})});
+            save(); go("dashboard"); toast("Payment verified. Order confirmed!");
+          }catch(err){toast(err.message||"Verification pending. Contact support with your payment ID.");}
+        },
+        modal:{ondismiss:function(){toast("Checkout closed. Your order remains unpaid.");}}
+      };
+      const checkout=new Razorpay(options);
+      checkout.on("payment.failed",function(){toast("Payment was not completed. You can try again.");});
+      checkout.open();
+    } catch(err) { toast(err.message || "Payment could not be started."); }
+  };
+
+  // Interactive AI Insights: price prediction, demand forecasting and recommendations.
+  const originalRender = window.render;
+  window.render = function() {
+    originalRender();
+    if (page === "features") loadAIInsights();
+  };
+
+  function aiPanel(title,subtitle,body) {
+    return `<div class="panel" style="margin-top:18px"><h3>${title}</h3><p style="color:var(--muted);font-size:13px;line-height:1.6">${subtitle}</p>${body}</div>`;
+  }
+  function chartRows(forecasts,field,label,format) {
+    const values=forecasts.map(x=>Number(x[field])||0), max=Math.max(...values,1);
+    return `<div style="display:grid;gap:13px;margin-top:16px">${forecasts.map((x,i)=>
+      `<div><div style="display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:6px"><strong>${esc(x.month)} ${x.year}</strong><span>${format(values[i])}</span></div><div style="height:12px;background:#edf2eb;border-radius:20px;overflow:hidden"><div style="height:100%;width:${Math.max(3,values[i]/max*100)}%;background:var(--green);border-radius:20px"></div></div></div>`).join("")}</div>`;
+  }
+  async function loadAIInsights(){
+    const host=document.getElementById("main");
+    if(!host || document.getElementById("liveAiPanel"))return;
+    const panel=document.createElement("section");
+    panel.className="page"; panel.id="liveAiPanel";
+    panel.innerHTML=`
+      ${aiPanel("📈 Crop price insights","Choose a crop to estimate its price for the next three months using the bundled Random Forest model.",
+        `<div class="toolbar"><select class="field" id="priceCrop"><option>Tomato</option><option>Potato</option><option>Onion</option><option>Rice</option><option>Mango</option></select><button class="btn btn-primary" id="runPrice">Predict crop price</button></div><div id="priceResult" aria-live="polite" class="empty">Select a crop and click Predict crop price.</div>`)}
+      ${aiPanel("🌾 Demand forecasting","Estimate monthly demand in kilograms for the selected crop across the next three months.",
+        `<div class="toolbar"><select class="field" id="demandCrop"><option>Tomato</option><option>Potato</option><option>Onion</option><option>Rice</option><option>Mango</option></select><button class="btn btn-primary" id="runDemand">Forecast demand</button></div><div id="demandResult" aria-live="polite" class="empty">Select a crop and click Forecast demand.</div>`)}
+      ${aiPanel("✨ Smart recommendations","Browse product suggestions. When you are signed in, completed purchase categories are used to personalize recommendations.",
+        `<div class="toolbar"><select class="field" id="recommendCategory"><option value="All">All categories</option><option>Vegetables</option><option>Fruits</option><option>Leafy Greens</option><option>Pantry</option><option>Dairy & Eggs</option></select><button class="btn btn-primary" id="runRecommendations">Get recommendations</button></div><div id="recommendReason" style="font-size:12px;color:var(--muted);margin:8px 0"></div><div id="recommendResult" class="products"><div class="empty" style="grid-column:1/-1">Click Get recommendations to discover products.</div></div>`)}
+      <p style="font-size:11px;color:var(--muted);line-height:1.6;margin-top:16px">Academic prototype: predictions use bundled synthetic demonstration data, not live mandi prices or verified consumer demand. Use real, validated market data before relying on forecasts.</p>`;
+    host.appendChild(panel);
+
+    async function getForecast(crop){
+      const r=await fetch(`${API}/api/ai/forecast?crop=${encodeURIComponent(crop)}`);
+      const d=await r.json(); if(!r.ok)throw new Error(d.error||"Forecast service unavailable."); return d;
+    }
+    document.getElementById("runPrice").onclick=async()=>{
+      const out=document.getElementById("priceResult"),crop=document.getElementById("priceCrop").value;
+      out.textContent="Calculating price trend…";
+      try{const d=await getForecast(crop);
+        out.innerHTML=`<div class="stats" style="margin-top:12px"><div class="stat"><div class="stat-label">Next month estimate</div><div class="stat-value">${money(d.next_month_price)}</div><div class="stat-note">per kg</div></div><div class="stat"><div class="stat-label">Forecast crop</div><div class="stat-value">${esc(d.crop)}</div><div class="stat-note">Random Forest model</div></div></div><h4 style="margin:20px 0 4px">Three-month price trend</h4>${chartRows(d.forecasts,"price_per_kg","Price",v=>money(v)+" / kg")}`;
+      }catch(e){out.textContent=e.message;}
+    };
+    document.getElementById("runDemand").onclick=async()=>{
+      const out=document.getElementById("demandResult"),crop=document.getElementById("demandCrop").value;
+      out.textContent="Calculating demand forecast…";
+      try{const d=await getForecast(crop);
+        out.innerHTML=`<div class="stats" style="margin-top:12px"><div class="stat"><div class="stat-label">Next month demand</div><div class="stat-value">${Number(d.next_month_demand).toLocaleString("en-IN")} kg</div><div class="stat-note">estimated demand</div></div><div class="stat"><div class="stat-label">Forecast period</div><div class="stat-value">3 months</div><div class="stat-note">monthly estimates</div></div></div><h4 style="margin:20px 0 4px">Expected monthly demand</h4>${chartRows(d.forecasts,"demand_kg","Demand",v=>Math.round(v).toLocaleString("en-IN")+" kg")}`;
+      }catch(e){out.textContent=e.message;}
+    };
+    document.getElementById("runRecommendations").onclick=async()=>{
+      const out=document.getElementById("recommendResult"),reason=document.getElementById("recommendReason");
+      out.innerHTML='<div class="empty" style="grid-column:1/-1">Finding products for you…</div>';
+      try{
+        const category=document.getElementById("recommendCategory").value;
+        const r=await fetch(`${API}/api/ai/recommendations?category=${encodeURIComponent(category)}`,{headers:{"Authorization":"Bearer "+(localStorage.getItem("agri_token")||"")}});
+        const d=await r.json();if(!r.ok)throw new Error(d.error||"Recommendations unavailable.");
+        reason.textContent=d.reason;
+        out.innerHTML=d.recommendations.length?d.recommendations.map(p=>productCard({...p,rating:4.8,tag:p.sold>0?"Popular choice":"Suggested for you"})).join(""):'<div class="empty" style="grid-column:1/-1">No products in this category yet. Try All categories.</div>';
+      }catch(e){out.innerHTML=`<div class="empty" style="grid-column:1/-1">${esc(e.message)}</div>`;}
+    };
+    // Load useful results automatically so the cards are functional as soon as the page opens.
+    document.getElementById("runPrice").click();
+    document.getElementById("runDemand").click();
+    document.getElementById("runRecommendations").click();
+  }
+
+})();
+</script>
+
+</body></html>

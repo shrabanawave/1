@@ -1,0 +1,12 @@
+AGRICCONNECT - START HERE
+1. Install Python 3.10 or newer (Python 3.12 64-bit recommended).
+2. Extract the entire ZIP into a normal folder (do not run from inside the ZIP).
+3. Double-click run.bat and allow the first-time package installation to finish.
+4. Keep the black command window open.
+5. Open http://127.0.0.1:5000 in Chrome or Edge.
+6. To stop the website, click the command window and press Ctrl+C.
+
+If it fails, take a screenshot of the COMPLETE command-window error and share it.
+Do not share .env values, passwords, Razorpay secrets, or payment credentials.
+UPI checkout needs Razorpay TEST credentials in the .env file; without them the site
+and marketplace can still start, but payment checkout will not initialize.
